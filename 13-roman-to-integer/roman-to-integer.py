@@ -9,17 +9,13 @@ class Solution(object):
        "D":500, 
        "M":1000}
  
-        value=0
-        i=0
+        total=0
         n=len(s)
-        while i<n:
-
-            if i!=n-1 and map[s[i]]<map[s[i+1]]:
-                value+= (map[s[i+1]]- map[s[i]])
-                i+=2
+        for i in range(n):
+            if i < n - 1 and map[s[i]] < map[s[i + 1]]:
+                total -= map[s[i]]
             else:
-                value+=map[s[i]]
-                i+=1
-        return value
+                total += map[s[i]]
+        return total
 
         
