@@ -1,5 +1,6 @@
 class Solution(object):
     def longestCommonPrefix(self, strs):
+        '''
         if not strs:
             return ""
         
@@ -24,4 +25,4 @@ class Solution(object):
                     return ""
         return prefix
             
-           ''' 
+          
