@@ -13,7 +13,7 @@ class Solution(object):
                
                 left = i+1
                 right = n-1
-                while left<(right):
+                while left<right:
                     total = nums[i]+nums[left]+nums[right]+nums[j]
                     if total ==target:
                         output.append([nums[i],nums[j],nums[left],nums[right]])
