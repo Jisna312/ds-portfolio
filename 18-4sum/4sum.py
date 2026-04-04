@@ -1,30 +1,29 @@
 class Solution(object):
     def fourSum(self, nums, target):
-        n= len(nums)
+        n=len(nums)
         nums.sort()
-        output =[]
-        for j in range(n):
-            if j>0 and nums[j]==nums[j-1]:
+        output=[]
+        for i in range(n):
+            if i>0 and nums[i]==nums[i-1]:
                 continue
-            
-            for i in range(j+1,n):
-                if i>j+1 and nums[i]==nums[i-1]:
+            for j in range(i+1,n):
+                if j>i+1 and nums[j]== nums[j-1]:
                     continue
-               
-                left = i+1
-                right = n-1
+                left=j+1
+                right= n-1
+
                 while left<right:
-                    total = nums[i]+nums[left]+nums[right]+nums[j]
-                    if total ==target:
+                    
+                    sum= nums[i]+nums[j] +nums[left]+nums[right]
+                    if sum == target:
                         output.append([nums[i],nums[j],nums[left],nums[right]])
                         left+=1
                         right-=1
-                        while left<right and nums[left]==nums[left-1]:
+                        while left<right and nums[left]== nums[left-1]:
                             left+=1
-                        while left<right and nums[right]==nums[right+1]:
-                            right-=1 
-                        
-                    elif total>target:
+                        while left<right and nums[right] == nums[right+1]:
+                            right-=1
+                    elif sum> target:
                         right-=1
                     else:
                         left+=1
