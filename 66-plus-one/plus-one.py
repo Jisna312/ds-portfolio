@@ -8,7 +8,6 @@ class Solution(object):
             else:
                 digits[i]=0
                 i-=1
-        if i==-1:
-            digits.insert(0,1)
-            return digits
+        digits.insert(0,1)
+        return digits
             
