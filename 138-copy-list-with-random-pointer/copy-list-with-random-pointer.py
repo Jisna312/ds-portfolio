@@ -11,15 +11,24 @@ class Solution(object):
     def copyRandomList(self, head):
         if not head:
             return None
-        new ={}
         curr = head
         while curr:
-            new[curr] = Node(curr.val)
-            curr = curr.next
+            new_node = Node(curr.val)
+            new_node.next= curr.next
+            curr.next = new_node
+            curr = curr.next.next
         curr = head
         while curr:
-            new[curr].next = new.get(curr.next)
-            new[curr].random = new.get(curr.random)
+            if curr.random:
+                curr.next.random = curr.random.next
+            curr = curr.next.next
+        curr = head
+        new_head = curr.next
+        while curr:
+            copy = curr.next
+            curr.next = copy.next
+            if copy.next:
+                copy.next = copy.next.next
             curr = curr.next
-        return new[head]
+        return new_head
         
