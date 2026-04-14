@@ -1,46 +1,29 @@
 # Two Sum
 
-## 🧩 Problem Statement
-
-Given an array of integers `nums` and an integer `target`, return the indices of the two numbers such that they add up to the target.
-
-* Each input has exactly one solution.
-* You may not use the same element twice.
-* The answer can be returned in any order.
+## Problem
+Given an array `nums` and a `target`, return indices of two numbers such that they add up to the target.  
+Each input has exactly one solution.
 
 ---
 
-## 💡 Approach
+## Approach
+Use a hash map to store numbers and their indices.
 
-We use a **dictionary (`indices`)** to store elements we’ve already seen along with their indices.
-
-### Steps:
-
-1. Iterate through the array.
-2. For each element `nums[i]`, compute:
-
-   ```
-   complement = target - nums[i]
-   ```
-3. Check if the complement exists in the dictionary:
-
-   * If yes → return the stored index and current index.
-   * If no → store the current element with its index.
+For each number:
+- Find `complement = target - num`
+- If complement exists → return answer
+- Else store current number
 
 ---
 
-## ⚡ Complexity Analysis
-
-* **Time Complexity:** O(n)
-* **Space Complexity:** O(n)
-
----
-
-## 🧠 Key Insight
-
-Instead of checking all pairs (O(n²)), we store previously seen values to instantly check if the required complement exists.
+## Complexity
+- Time: O(n)
+- Space: O(n)
 
 ---
+
+## Key Idea
+Use a dictionary for fast lookup instead of checking all pairs.
 
 
 
