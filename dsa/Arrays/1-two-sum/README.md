@@ -1,41 +1,87 @@
-<h2><a href="https://leetcode.com/problems/two-sum">Two Sum</a></h2> <img src='https://img.shields.io/badge/Difficulty-Easy-brightgreen' alt='Difficulty: Easy' /><hr><p>Given an array of integers <code>nums</code>&nbsp;and an integer <code>target</code>, return <em>indices of the two numbers such that they add up to <code>target</code></em>.</p>
+# Two Sum
 
-<p>You may assume that each input would have <strong><em>exactly</em> one solution</strong>, and you may not use the <em>same</em> element twice.</p>
+## 🧩 Problem Statement
 
-<p>You can return the answer in any order.</p>
+Given an array of integers `nums` and an integer `target`, return the indices of the two numbers such that they add up to the target.
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
+* Each input has exactly one solution.
+* You may not use the same element twice.
+* The answer can be returned in any order.
 
-<pre>
-<strong>Input:</strong> nums = [2,7,11,15], target = 9
-<strong>Output:</strong> [0,1]
-<strong>Explanation:</strong> Because nums[0] + nums[1] == 9, we return [0, 1].
-</pre>
+---
 
-<p><strong class="example">Example 2:</strong></p>
+## 💡 Approach
 
-<pre>
-<strong>Input:</strong> nums = [3,2,4], target = 6
-<strong>Output:</strong> [1,2]
-</pre>
+We use a **dictionary (`indices`)** to store elements we’ve already seen along with their indices.
 
-<p><strong class="example">Example 3:</strong></p>
+### Steps:
 
-<pre>
-<strong>Input:</strong> nums = [3,3], target = 6
-<strong>Output:</strong> [0,1]
-</pre>
+1. Iterate through the array.
+2. For each element `nums[i]`, compute:
 
-<p>&nbsp;</p>
-<p><strong>Constraints:</strong></p>
+   ```
+   complement = target - nums[i]
+   ```
+3. Check if the complement exists in the dictionary:
 
-<ul>
-	<li><code>2 &lt;= nums.length &lt;= 10<sup>4</sup></code></li>
-	<li><code>-10<sup>9</sup> &lt;= nums[i] &lt;= 10<sup>9</sup></code></li>
-	<li><code>-10<sup>9</sup> &lt;= target &lt;= 10<sup>9</sup></code></li>
-	<li><strong>Only one valid answer exists.</strong></li>
-</ul>
+   * If yes → return the stored index and current index.
+   * If no → store the current element with its index.
 
-<p>&nbsp;</p>
-<strong>Follow-up:&nbsp;</strong>Can you come up with an algorithm that is less than <code>O(n<sup>2</sup>)</code><font face="monospace">&nbsp;</font>time complexity?
+---
+
+## ⚡ Complexity Analysis
+
+* **Time Complexity:** O(n)
+* **Space Complexity:** O(n)
+
+---
+
+## 🧠 Key Insight
+
+Instead of checking all pairs (O(n²)), we store previously seen values to instantly check if the required complement exists.
+
+---
+
+## 🧪 Example
+
+**Input:**
+
+```
+nums = [2, 7, 11, 15]
+target = 9
+```
+
+**Output:**
+
+```
+(0, 1)
+```
+
+---
+
+## 🛠️ Code (Python)
+
+```python
+class Solution(object):
+    def twoSum(self, nums, target):
+        indices = {}
+        n = len(nums)
+        
+        for i in range(n):
+            complement = target - nums[i]
+            
+            if complement in indices:
+                return (indices[complement], i)
+            
+            indices[nums[i]] = i
+```
+
+---
+
+## 🚀 Tags
+
+* Arrays
+* Hash Map
+* LeetCode Easy
+
+---
