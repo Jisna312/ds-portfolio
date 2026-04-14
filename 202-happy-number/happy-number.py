@@ -1,7 +1,7 @@
 class Solution(object):
     def isHappy(self, n):
         
-        sum=[]
+        sum=set()
         while n!=1:
             m=0
             
@@ -10,7 +10,7 @@ class Solution(object):
             if m in sum:
                 return False
             else:
-                sum.append(m)
+                sum.add(m)
                 n=m
         return True
        
