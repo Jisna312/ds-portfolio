@@ -42,46 +42,6 @@ Instead of checking all pairs (O(n²)), we store previously seen values to insta
 
 ---
 
-## 🧪 Example
 
-**Input:**
 
-```
-nums = [2, 7, 11, 15]
-target = 9
-```
 
-**Output:**
-
-```
-(0, 1)
-```
-
----
-
-## 🛠️ Code (Python)
-
-```python
-class Solution(object):
-    def twoSum(self, nums, target):
-        indices = {}
-        n = len(nums)
-        
-        for i in range(n):
-            complement = target - nums[i]
-            
-            if complement in indices:
-                return (indices[complement], i)
-            
-            indices[nums[i]] = i
-```
-
----
-
-## 🚀 Tags
-
-* Arrays
-* Hash Map
-* LeetCode Easy
-
----
