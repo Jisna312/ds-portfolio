@@ -7,11 +7,11 @@ Each input has exactly one solution.
 ---
 
 ## Approach
-Use a hash map to store numbers and their indices.
+Use a hash map for **O(1) lookup of complements**.
 
 For each number:
 - Find `complement = target - num`
-- If complement exists → return answer
+- If a complement exists → return answer
 - Else store current number
 
 ---
@@ -23,7 +23,7 @@ For each number:
 ---
 
 ## Key Idea
-Use a dictionary for fast lookup instead of checking all pairs.
+Trade space for time using a hash map to reduce brute-force O(n²) to O(n).
 
 
 
