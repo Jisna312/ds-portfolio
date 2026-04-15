@@ -1,6 +1,6 @@
- Valid Palindrome (LeetCode 125)
+ # Valid Palindrome (LeetCode 125)
 
-## 📌 Problem Statement
+##  Problem Statement
 
 A phrase is a palindrome if, after:
 - Converting all uppercase letters to lowercase
@@ -8,13 +8,13 @@ A phrase is a palindrome if, after:
 
 it reads the same forward and backward.
 
-👉 Alphanumeric characters include **letters and numbers**.
+ Alphanumeric characters include **letters and numbers**.
 
 Given a string `s`, return `true` if it is a palindrome, otherwise return `false`.
 
 ---
 
-## 💡 Approach
+##  Approach
 
 We use the **Two Pointers technique**:
 
@@ -25,7 +25,7 @@ We use the **Two Pointers technique**:
 
 ---
 
-## 🧠 Key Idea
+##  Key Idea
 
 
 > Directly compare valid characters from both ends
@@ -35,7 +35,7 @@ This makes the solution **space-efficient (O(1))**.
 ---
 
 
-## ⏱ Complexity
+##  Complexity
 
 - **Time Complexity:** O(n)  
 - **Space Complexity:** O(1) (in-place)
