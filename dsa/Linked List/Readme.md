@@ -1,4 +1,4 @@
-# 🔗 Linked List Key Patterns (DSA Notes)
+#  Linked List Key Patterns (DSA Notes)
 
 
 
@@ -14,7 +14,7 @@ Use **slow and fast pointers**:
 
 
 ---
-## 🧾 Code
+##  Code
 
 ```python
 slow = head
