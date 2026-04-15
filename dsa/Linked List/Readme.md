@@ -2,6 +2,7 @@
 
 ## finding middle of linked list 
 ** use a slow and fast pointers
+```python
   slow = head
   fast = head
  # Middle of linked list
