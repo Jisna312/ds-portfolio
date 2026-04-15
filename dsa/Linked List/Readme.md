@@ -1,7 +1,7 @@
-## Key learnings
+### Key learnings
 
-## finding middle of linked list 
-** use a slow and fast pointers
+## Finding middle of linked list 
+** use a slow and fast pointers**
 ```python
   slow = head
   fast = head
