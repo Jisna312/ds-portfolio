@@ -1,57 +1,27 @@
-<h2><a href="https://leetcode.com/problems/second-highest-salary">Second Highest Salary</a></h2> <img src='https://img.shields.io/badge/Difficulty-Medium-orange' alt='Difficulty: Medium' /><hr><p>Table: <code>Employee</code></p>
+# Second Highest Salary
 
-<pre>
-+-------------+------+
-| Column Name | Type |
-+-------------+------+
-| id          | int  |
-| salary      | int  |
-+-------------+------+
-id is the primary key (column with unique values) for this table.
-Each row of this table contains information about the salary of an employee.
-</pre>
+## Problem
+Find the second highest **distinct** salary. Return null if it doesn’t exist.
 
-<p>&nbsp;</p>
+---
 
-<p>Write a solution to find&nbsp;the second highest <strong>distinct</strong> salary from the <code>Employee</code> table. If there is no second highest salary,&nbsp;return&nbsp;<code>null (return&nbsp;None in Pandas)</code>.</p>
+## Approach
 
-<p>The result format is in the following example.</p>
+### SQL
+- Find max salary less than overall max
+- Use nested query to get second highest
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
+### Pandas
+- Filter salaries less than max
+- Take max of remaining values
 
-<pre>
-<strong>Input:</strong> 
-Employee table:
-+----+--------+
-| id | salary |
-+----+--------+
-| 1  | 100    |
-| 2  | 200    |
-| 3  | 300    |
-+----+--------+
-<strong>Output:</strong> 
-+---------------------+
-| SecondHighestSalary |
-+---------------------+
-| 200                 |
-+---------------------+
-</pre>
+---
 
-<p><strong class="example">Example 2:</strong></p>
+## Complexity
+- Time: O(n)
+- Space: O(n)
 
-<pre>
-<strong>Input:</strong> 
-Employee table:
-+----+--------+
-| id | salary |
-+----+--------+
-| 1  | 100    |
-+----+--------+
-<strong>Output:</strong> 
-+---------------------+
-| SecondHighestSalary |
-+---------------------+
-| null                |
-+---------------------+
-</pre>
+---
+
+## Key Idea
+Exclude the highest value, then find the maximum of the remaining salaries.
