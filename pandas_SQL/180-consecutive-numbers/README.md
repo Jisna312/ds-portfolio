@@ -1,46 +1,28 @@
-<h2><a href="https://leetcode.com/problems/consecutive-numbers">Consecutive Numbers</a></h2> <img src='https://img.shields.io/badge/Difficulty-Medium-orange' alt='Difficulty: Medium' /><hr><p>Table: <code>Logs</code></p>
+# Consecutive Numbers
 
-<pre>
-+-------------+---------+
-| Column Name | Type    |
-+-------------+---------+
-| id          | int     |
-| num         | varchar |
-+-------------+---------+
-In SQL, id is the primary key for this table.
-id is an autoincrement column starting from 1.
-</pre>
+## Problem
+Find numbers that appear at least three times consecutively.
 
-<p>&nbsp;</p>
+---
 
-<p>Find all numbers that appear at least three times consecutively.</p>
+## Approach
 
-<p>Return the result table in <strong>any order</strong>.</p>
+### SQL
+- Self join Logs table 3 times (consecutive ids)
+- Check if all three values are equal
 
-<p>The&nbsp;result format is in the following example.</p>
+### Pandas
+- Use `shift()` to compare current value with previous two
+- Filter rows where all three match
+- Remove duplicates
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
+---
 
-<pre>
-<strong>Input:</strong> 
-Logs table:
-+----+-----+
-| id | num |
-+----+-----+
-| 1  | 1   |
-| 2  | 1   |
-| 3  | 1   |
-| 4  | 2   |
-| 5  | 1   |
-| 6  | 2   |
-| 7  | 2   |
-+----+-----+
-<strong>Output:</strong> 
-+-----------------+
-| ConsecutiveNums |
-+-----------------+
-| 1               |
-+-----------------+
-<strong>Explanation:</strong> 1 is the only number that appears consecutively for at least three times.
-</pre>
+## Complexity
+- Time: O(n)
+- Space: O(n)
+
+---
+
+## Key Idea
+Compare consecutive rows using self join or shift to detect repeating patterns.
