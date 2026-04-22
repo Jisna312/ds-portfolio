@@ -1,21 +1,25 @@
 class Solution(object):
     def intToRoman(self, num):
-        values = [
-        1000, 900, 500, 400,
-        100, 90, 50, 40,
-        10, 9, 5, 4, 1
-        ]
+        value =[1000,900,
+            500,400,
+            100,90,
+            50,40,
+            10,9,
+            5,4,1]
+        symbols = ["M","CM",
+                "D","CD",
+                "C","XC",
+                "L","XL",
+                "X","IX",
+                "V","IV","I"]
+        roman =""
 
-        symbols = [
-            "M","CM","D","CD",
-            "C","XC","L","XL",
-            "X","IX","V","IV","I"
-        ]
-
-        roman= ""
-
-        for i in range(len(values)):
-            while num>=values[i]:
-                roman= roman + symbols[i]
-                num-=values[i]
+        i=0
+        while num>0:
+            if num>=value[i]:
+                roman = roman + symbols[i]
+                num= num-value[i]
+            else:
+                i+=1
         return roman
+
