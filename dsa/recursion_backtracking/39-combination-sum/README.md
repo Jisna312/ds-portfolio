@@ -42,6 +42,6 @@ At each step:
 ---
 
 ## Complexity
-recursion depth ~ O(T/M), M= smallest number in the list
-Time complexity ~ exponential as we check all combinations , time grows exponentialy . O(N^(T/M))
-space ~ recursion depth+ result storage
+-recursion depth ~ O(T/M), M= smallest number in the list
+-Time complexity ~ exponential as we check all combinations, time grows exponentially. N*N*N*N*.. (depth times) depth = T/M
+-space ~ recursion depth+ result storage
