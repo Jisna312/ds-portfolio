@@ -1,37 +1,37 @@
-<h2><a href="https://leetcode.com/problems/length-of-last-word">Length of Last Word</a></h2> <img src='https://img.shields.io/badge/Difficulty-Easy-brightgreen' alt='Difficulty: Easy' /><hr><p>Given a string <code>s</code> consisting of words and spaces, return <em>the length of the <strong>last</strong> word in the string.</em></p>
+# Length of Last Word
 
-<p>A <strong>word</strong> is a maximal <span data-keyword="substring-nonempty">substring</span> consisting of non-space characters only.</p>
+##  Problem
+Given a string `s` consisting of words and spaces, return the **length of the last word**.
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
+- A word is defined as a sequence of non-space characters
+- The string may contain leading/trailing spaces
 
-<pre>
-<strong>Input:</strong> s = &quot;Hello World&quot;
-<strong>Output:</strong> 5
-<strong>Explanation:</strong> The last word is &quot;World&quot; with length 5.
-</pre>
+---
 
-<p><strong class="example">Example 2:</strong></p>
+##  Approach: Reverse Traversal
 
-<pre>
-<strong>Input:</strong> s = &quot;   fly me   to   the moon  &quot;
-<strong>Output:</strong> 4
-<strong>Explanation:</strong> The last word is &quot;moon&quot; with length 4.
-</pre>
+We scan the string **from right to left** to efficiently find the last word.
 
-<p><strong class="example">Example 3:</strong></p>
+### Key idea:
+- Skip trailing spaces
+- Start counting characters when we hit a non-space
+- Stop when we encounter a space after counting starts
 
-<pre>
-<strong>Input:</strong> s = &quot;luffy is still joyboy&quot;
-<strong>Output:</strong> 6
-<strong>Explanation:</strong> The last word is &quot;joyboy&quot; with length 6.
-</pre>
+---
 
-<p>&nbsp;</p>
-<p><strong>Constraints:</strong></p>
+##  Algorithm
 
-<ul>
-	<li><code>1 &lt;= s.length &lt;= 10<sup>4</sup></code></li>
-	<li><code>s</code> consists of only English letters and spaces <code>&#39; &#39;</code>.</li>
-	<li>There will be at least one word in <code>s</code>.</li>
-</ul>
+1. Initialize `count = 0`
+2. Traverse string from end → beginning
+3. If character is not a space:
+   - Increment `count`
+4. If character is a space **and count > 0**:
+   - Return `count` (we finished last word)
+5. If loop ends, return `count`
+
+---
+
+## Time Complexity
+O(n) → single pass through string
+## Space Complexity
+O(1) → constant extra space
