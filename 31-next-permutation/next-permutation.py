@@ -1,18 +1,17 @@
 class Solution(object):
     def nextPermutation(self, nums):
-        if len(nums)<2:
-            return
-        i = len(nums)-2
-        while i>=0 and nums[i]>=nums[i+1]:
+        i = len(nums)-1
+        j=len(nums)-1
+        while i>0:
+            if nums[i-1]<nums[i]:
+                i-=1
+                break
             i-=1
-        if i==-1:
-            nums.sort()
-            return 
-
-        j = len(nums)-1
-        while nums[i]>= nums[j]:
+        while j>=i:
+            if nums[j]> nums[i]:
+                break #j=2
             j-=1
-        nums[i],nums[j]=nums[j],nums[i]
-        nums[i+1:] = sorted(nums[i+1:])
-  
+        nums[i],nums[j] = nums[j],nums[i]
+        nums[i+1:]=sorted(nums[i+1:]) 
+        return nums
 
