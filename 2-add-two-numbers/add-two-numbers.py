@@ -7,41 +7,24 @@ class Solution(object):
     def addTwoNumbers(self, l1, l2):
         head = None
         current = None
-        head1 = l1
-        head2=l2
-        value = 0
-        while head1 or head2:
-            val1 = head1.val if head1 else 0
-            val2 = head2.val if head2 else 0
-            value += val1 + val2
-            if head1:
-                head1 = head1.next
-            if head2: 
-                head2 = head2.next
+        carry=0
         
-            
-                
-            if value>9:
-                value=value-10
-                if head is None:
-                    head = ListNode(value)   # first node
-                    current = head
-                else:
-                    current.next = ListNode(value)
-                    current = current.next
-                value=1
-            
-                
+        while l1 or l2 or carry:
+            val1 = l1.val if l1 else 0
+            val2 = l2.val if l2 else 0
+            total= val1 + val2+ carry
+            digit = total%10
+            carry= total//10
+            new_node = ListNode(digit)
+            if head is None:
+                head = new_node  # first node
+                current = head
             else:
-                if head is None:
-                    head = ListNode(value)   # first node
-                    current = head
-                else:
-                    current.next = ListNode(value)
-                    current = current.next
-                value=0
-            if not head1 and not head2 and value==1:
-                current.next =ListNode(1)
+                current.next = new_node
                 current = current.next
                 
+            if l1:
+                l1=l1.next
+            if l2:
+                l2=l2.next
         return head
