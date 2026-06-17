@@ -2,8 +2,10 @@ import math
 
 class Solution(object):
     def soupServings(self, n):
-        if n >= 4800:
+       
+        if n >= 4280:
             return 1.0
+        
 
         n = int(math.ceil(n / 25.0))
         memo = {}
