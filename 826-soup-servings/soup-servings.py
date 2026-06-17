@@ -3,7 +3,7 @@ import math
 class Solution(object):
     def soupServings(self, n):
        
-        if n >= 4280:
+        if n >= 4276:
             return 1.0
         
 
