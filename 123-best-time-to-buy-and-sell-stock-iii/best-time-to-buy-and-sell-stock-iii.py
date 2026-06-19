@@ -4,7 +4,7 @@ class Solution(object):
         left = [0]*n
         right = [0]*n
         min_price_so_far = prices[0]
-        max_price_so_far = prices[n-1]
+        max_price_so_far = prices[-1]
         for i in range(1,len(prices)):
             min_price_so_far = min(min_price_so_far, prices[i])
             left[i] = max(left[i-1],prices[i]-min_price_so_far)
