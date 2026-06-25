@@ -1,16 +1,11 @@
 class Solution(object):
     def longestConsecutive(self, nums):
-        if len(nums)<1:
-            return 0
-        nums = sorted(nums)
-        count =1
-        max_length=1
-        for i in range(1,len(nums)):
-            if nums[i]==nums[i-1]+1:
-                count+=1
-                max_length=max(count,max_length)
-            elif nums[i]==nums[i-1]:
-                continue
-            else:
-                count =1
+        max_length= 0
+        num_set=set(nums)
+        for num in num_set:
+            if num-1 not in num_set:
+                length=1
+                while num+length in num_set:
+                    length+=1
+                max_length = max(length,max_length)
         return max_length
