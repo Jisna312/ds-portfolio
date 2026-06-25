@@ -1,10 +1,11 @@
 class Solution(object):
-    from collections import Counter
     def isAnagram(self, s, t):
-        s=list(s)
-        t=list(t)
-        if Counter(s)== Counter(t):
-            return True
-        else:
-            return False
-        
+        count = [0]*26
+        for x in s:
+            count[ord(x)-ord('a')]+=1
+        for y in t:
+            count[ord(y)-ord('a')]-=1
+        for x in  count:
+            if x!=0:     
+                return False
+        return True
