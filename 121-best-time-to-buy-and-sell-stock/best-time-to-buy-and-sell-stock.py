@@ -1,10 +1,14 @@
 class Solution(object):
     def maxProfit(self, prices):
-        profit = 0
-        min_price_so_far = prices[0]
+        current_profit=0
+        buy=prices[0]
         for i in range(len(prices)):
-            profit_i = prices[i]- min_price_so_far
-            min_price_so_far = min(prices[i], min_price_so_far)
-            profit = max(profit,profit_i)
-        return profit       
+            if prices[i]<buy:
+                buy=prices[i]
+            else: 
+                profit= prices[i]-buy
+                current_profit = max(current_profit,profit)
+
+        return current_profit
+        
         
