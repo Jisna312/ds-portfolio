@@ -1,8 +1,12 @@
 class Solution(object):
     def maxSubArray(self, nums):
-        max_sum= float('-inf')
+        total=nums[0]
         curr_sum =0
-        for x in nums:
-            curr_sum=max(curr_sum + x,x)
-            max_sum= max(curr_sum,max_sum)
-        return max_sum
+        for num in nums:
+            curr_sum+=num
+            if num>= curr_sum:
+                curr_sum = num
+            
+            total = max(total,curr_sum)
+        return total
+        
