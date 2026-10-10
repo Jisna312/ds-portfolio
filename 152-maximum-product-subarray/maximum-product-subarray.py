@@ -1,19 +1,15 @@
 class Solution(object):
     def maxProduct(self, nums):
-        prod=1
-        maximum= float('-inf')
+        max_prod =1
+        min_prod = 1
+        result = nums[0]
         for num in nums:
-            prod*=num
-            maximum=max(maximum,prod)
-            if prod==0:
-                prod=1
-        prod =1
-        for num in reversed(nums):
-            prod*=num
-            maximum=max(maximum,prod)
-            if prod==0:
-                prod=1
-        return maximum
-
+            a=max_prod*num
+            b= min_prod*num
+            c= num
+            max_prod = max(a,b,c)
+            min_prod =min(a,b,c)
+            result = max(result,max_prod)
+        return result
             
 
