@@ -1,23 +1,20 @@
 class Solution(object):
     def productExceptSelf(self, nums):
-        one_zero=False
-        if nums.count(0)==1:
-            point = nums.index(0)
-            one_zero=True
-        total_product =1
-        for i in range(len(nums)):
-            if one_zero and i==point:
-                continue
-            total_product*=nums[i]
-        result =[]
-        if one_zero:
-            result=[0]*len(nums)
-            result[point]=total_product
-            return result
-        for x in nums:
-            if x!=0:
-                result.append(total_product//x)
-            else:
-                result.append(0)
-        return result
+        n=len(nums)
+        prefix=[0]*n
+        suffix=[0]*n
+        output=[0]*n
+        prefix[0]= 1
+        
+        for i in range(1,len(nums)):
+            prefix[i]=prefix[i-1]*nums[i-1]
+        suffix[len(nums)-1] =1
+        for i in range(len(nums)-2,-1,-1):
+            suffix[i]=suffix[i+1]*nums[i+1]
+        for j in range(len(nums)):
+            output[j] = prefix[j]*suffix[j]     
+
+        return output
+
+        
         
