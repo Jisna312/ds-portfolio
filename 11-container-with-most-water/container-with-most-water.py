@@ -1,18 +1,16 @@
 class Solution(object):
     def maxArea(self, height):
+        max_water = float('-inf')
         n = len(height)
-        max_volume =0
-        left = 0
-        right = n-1
-        while left<right:
-            b= abs(right -left)
-            h= min( height[right],height[left])
-            volume = h*b
-            if volume > max_volume:
-                max_volume = volume
-            if height[left]>height[right]:
-                right-=1
+        l,r =0,n-1
+        while l<r:
+            h = min(height[l],height[r])
+            b = r-l
+            volume = b*h
+            max_water= max(max_water,volume)
+            if height[l]<height[r]:
+                l+=1
             else:
-                left+=1
-        return max_volume
+                r-=1
+        return max_water
         
