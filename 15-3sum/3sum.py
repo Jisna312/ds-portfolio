@@ -1,26 +1,19 @@
 class Solution(object):
     def threeSum(self, nums):
         nums = sorted(nums)
-        result = set()
+        output = set() 
         for i in range(len(nums)):
-            k= -nums[i]
-            l=i+1
-            r= len(nums)-1
-            while l<r:
-                if nums[l]+nums[r]>k:
-                    r-=1
-                elif nums[l]+nums[r]<k:
-                    l+=1
+            left = i+1
+            right = len(nums)-1
+            while left<right:
+                sum = nums[i]+nums[left] + nums[right]
+                if sum>0:
+                    right-=1
+                elif sum<0:
+                    left+=1
                 else:
-                    triplet = tuple(sorted([nums[l],nums[r],-k]))
-                    result.add(triplet) 
-                    l += 1
-                    r -= 1
-
-                    while l < r and nums[l] == nums[l-1]:
-                        l += 1
-
-                    while l < r and nums[r] == nums[r+1]:
-                        r -= 1
-                      
-        return [list(x) for x in result]   
+                    result = [nums[i],nums[left],nums[right]]
+                    output.add(tuple(result))
+                    left+=1
+                    right-=1
+        return list(output)
